@@ -1,0 +1,25 @@
+{
+  "name": "Ansible Control Node - DevContainer",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "ansible",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.ansible",
+        "redhat.vscode-yaml",
+        "vivaxy.vscode-conventional-commits"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "[yaml]": {
+          "editor.defaultFormatter": "redhat.vscode-yaml"
+        },
+        "ansible.validation.enabled": true,
+        "ansible.lint.enabled": true
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}

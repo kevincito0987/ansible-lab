@@ -1,0 +1,9 @@
+
+---
+- name: Disable SELinux when enabled
+  ansible.posix.selinux:
+    state: disabled
+  when:
+    - common_disable_selinux | bool
+    - ansible_facts.get('selinux', {}).get('status', 'disabled') == 'enabled'
+  notify: Reboot managed node

@@ -1,3 +1,4 @@
+
 ---
 - name: Print network interfaces for each managed node
   hosts: managed_nodes

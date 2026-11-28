@@ -1,0 +1,6 @@
+
+---
+- name: Reboot managed node
+  ansible.builtin.reboot:
+    reboot_timeout: 600
+    msg: "Reboot initiated by Ansible after disabling SELinux"

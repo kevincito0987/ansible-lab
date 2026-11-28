@@ -1,0 +1,9 @@
+
+---
+- name: Configure all managed nodes
+  hosts: managed_nodes
+  become: true
+  gather_facts: true
+
+  roles:
+    - common

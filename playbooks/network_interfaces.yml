@@ -1,0 +1,11 @@
+---
+- name: Print network interfaces for each managed node
+  hosts: managed_nodes
+  gather_facts: true
+
+  tasks:
+    - name: Display network interfaces
+      ansible.builtin.debug:
+        msg:
+          - "Host: {{ inventory_hostname }}"
+          - "Interfaces: {{ ansible_interfaces }}"

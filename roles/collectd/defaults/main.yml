@@ -1,0 +1,29 @@
+
+---
+# Default behavior: install Collectd
+collectd_state: present
+
+# Collectd service
+collectd_service_name: collectd
+
+# Prometheus exporter port
+collectd_prometheus_port: 9103
+
+# Collectd configuration file
+collectd_config_file: /etc/collectd/collectd.conf
+
+# Required Collectd packages on Ubuntu
+collectd_packages:
+  - collectd
+  - collectd-core
+
+# Collectd monitoring plugins
+collectd_plugins:
+  - df
+  - processes
+  - protocols
+  - swap
+  - tcpconns
+  - uptime
+  - users
+  - vmem

@@ -1,0 +1,9 @@
+
+---
+- name: Manage Collectd on all managed nodes
+  hosts: managed_nodes
+  become: true
+  gather_facts: true
+
+  roles:
+    - collectd

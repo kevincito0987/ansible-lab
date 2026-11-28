@@ -1,0 +1,9 @@
+
+---
+- name: Install Collectd
+  ansible.builtin.include_tasks: install.yml
+  when: collectd_state == 'present'
+
+- name: Remove Collectd
+  ansible.builtin.include_tasks: remove.yml
+  when: collectd_state == 'absent'

@@ -1,0 +1,38 @@
+
+---
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install latest Collectd packages
+  ansible.builtin.apt:
+    name: "{{ collectd_packages }}"
+    state: latest
+  notify: Restart Collectd
+
+- name: Check write_prometheus plugin
+  ansible.builtin.stat:
+    path: /usr/lib/collectd/write_prometheus.so
+  register: collectd_prometheus_plugin
+
+- name: Verify write_prometheus plugin exists
+  ansible.builtin.assert:
+    that:
+      - collectd_prometheus_plugin.stat.exists
+    fail_msg: "The write_prometheus plugin is not installed. Check the Ubuntu package repository and plugin dependencies."
+
+- name: Configure Collectd using Jinja2
+  ansible.builtin.template:
+    src: collectd.conf.j2
+    dest: "{{ collectd_config_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Collectd
+
+- name: Enable and start Collectd service
+  ansible.builtin.service:
+    name: "{{ collectd_service_name }}"
+    enabled: true
+    state: started

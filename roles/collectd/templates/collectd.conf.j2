@@ -1,0 +1,15 @@
+
+Hostname "{{ inventory_hostname }}"
+FQDNLookup false
+Interval 10
+ReadThreads 5
+
+{% for plugin in collectd_plugins %}
+LoadPlugin {{ plugin }}
+{% endfor %}
+
+LoadPlugin write_prometheus
+
+<Plugin "write_prometheus">
+    Port "{{ collectd_prometheus_port }}"
+</Plugin>

@@ -1,0 +1,6 @@
+
+---
+- name: Restart Collectd
+  ansible.builtin.service:
+    name: "{{ collectd_service_name }}"
+    state: restarted
